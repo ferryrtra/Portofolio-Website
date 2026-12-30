@@ -1,2 +1,2 @@
-# puqi
-HAI HAI HAI
+# web portofolio
+I am a UI/UX Software Engineer from Salatiga and an Informatics Engineering student from the 2025 cohort at Universitas Kristen Satya Wacana (UKSW). I enjoy turning ideas into practical, well-designed applications that balance clean code with a smooth and intuitive user experience. Alongside my studies, I like exploring new technologies, refining interfaces, and building software that is simple, useful, and easy to understand.
