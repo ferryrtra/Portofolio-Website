@@ -250,6 +250,26 @@ dialog .real-shot{aspect-ratio:1.6}
 }
 @media(prefers-reduced-motion:reduce){.skill-card:hover img{transform:none}}
 
+
+/* Satu grid tetap untuk intro, konten, dan footer. */
+html{
+ background-color:var(--ink);
+ background-image:linear-gradient(#33464e85 1px,transparent 1px),linear-gradient(90deg,#33464e85 1px,transparent 1px);
+ background-size:64px 64px;
+ background-position:0 0;
+ background-attachment:fixed;
+}
+body,.intro,.content{
+ background:transparent;
+}
+.wordmark{will-change:opacity}
+@media(max-width:600px){
+ html{background-size:48px 48px}
+}
+@media(prefers-reduced-motion:reduce){
+ .wordmark{will-change:auto}
+}
+
 </style>
 <!-- Space Grotesk font license
 Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk)
@@ -350,7 +370,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </head>
 <body>
 <section class="intro" id="top" aria-label="Ferry, UI/UX Designer">
-  <div class="zoom-shade" aria-hidden="true"></div>
+
   <div class="hud-frame" aria-hidden="true"></div>
   <div class="intro-top"><span class="small">Ferry / Portfolio</span><nav class="intro-nav small" aria-label="Navigasi"><a href="#about">About</a><a href="#experience">Pengalaman</a><a href="#projects">Project</a><a href="#contact">Kontak</a></nav></div>
   <svg id="wordmark" class="wordmark" role="img" aria-label="FERRY" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><g id="letters"></g></svg>
@@ -501,7 +521,7 @@ function renderZoom(p){
   svg.setAttribute("viewBox",[cx-vw/2,cy-vh/2,vw,vh].join(" "));
   svg.style.setProperty("--edge",String(Math.max(0,1-zoomProgress*8)));
   const fade=Math.max(0,Math.min(1,(zoomProgress-.88)/.12));
-  document.querySelector(".zoom-shade").style.opacity=String(fade*fade*(3-2*fade));
+  svg.style.opacity=String(1-fade*fade*(3-2*fade));
   document.querySelectorAll(".intro-top,.intro-bottom,.hud-frame").forEach(el=>el.style.opacity=String(Math.max(0,1-zoomProgress*8)));
 }
 const interiorPoint=findStemPoint(rPath);
@@ -616,15 +636,7 @@ document.querySelectorAll(".project").forEach((card,i)=>{
     card.style.removeProperty("--tilt-x");card.style.removeProperty("--tilt-y");
   });
 });
-const content=document.querySelector(".content");
-let gridFrame=0;
-function updateGrid(){
-  gridFrame=0;
-  content.style.setProperty("--grid-y",reduced.matches?"0px":Math.round(scrollY*.12)+"px");
-}
-addEventListener("scroll",()=>{if(!reduced.matches&&!gridFrame)gridFrame=requestAnimationFrame(updateGrid)},{passive:true});
-reduced.addEventListener("change",updateGrid);
-updateGrid();
+
 document.querySelector("#year").textContent=new Date().getFullYear();
 </script>
 </body>
